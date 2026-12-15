@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Directory Opus file links",
+    "description": "Use Directory Opus instead of Explorer when DSH shows a file in its folder or opens a folder. Turn the switch off in Settings → Directory Opus to restore the system file manager. Opening files with their associated application stays unchanged."
+  }
+}

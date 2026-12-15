@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Directory Opus 文件链接",
+    "description": "让 DSH 在文件夹中显示文件或打开目录时使用 Directory Opus，而不是系统资源管理器。可在「设置 → Directory Opus」中随时关闭开关，恢复系统文件管理器；按关联程序打开文件的行为保持不变。"
+  }
+}

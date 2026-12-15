@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" role="img" aria-label="Directory Opus file links">
+  <defs>
+    <linearGradient id="dol-folder-fill" x1="6" y1="8" x2="29" y2="31" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4B86F7"/>
+      <stop offset="1" stop-color="#2359CF"/>
+    </linearGradient>
+  </defs>
+  <path d="M4.2 12.3A2.9 2.9 0 0 1 7.1 9.4h6.85c.76 0 1.49.31 2.02.86l2.03 2.07h10.07a2.9 2.9 0 0 1 2.9 2.9v10.86a2.9 2.9 0 0 1-2.9 2.9H7.1a2.9 2.9 0 0 1-2.9-2.9Z" fill="url(#dol-folder-fill)"/>
+  <path d="M4.2 17.2c0-.66.54-1.2 1.2-1.2h25.2c.66 0 1.2.54 1.2 1.2v.25H4.2Z" fill="#79A8FF" opacity=".7"/>
+  <path d="m14.6 23.1 7.1-7.1m0 0h-5.35m5.35 0v5.35" fill="none" stroke="#FFFFFF" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,63 @@
+{
+  "name": "dsh-directory-opus",
+  "version": "1.0.0",
+  "description": "Route DeepSeek Harness file links and folder openings through Directory Opus on Windows, with a settings switch and automatic fallback to the default behavior when turned off.",
+  "type": "module",
+  "license": "MIT",
+  "author": "JamesYasR",
+  "homepage": "https://github.com/JamesYasR/dsh-directory-opus#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JamesYasR/dsh-directory-opus.git"
+  },
+  "bugs": {
+    "url": "https://github.com/JamesYasR/dsh-directory-opus/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "directory-opus",
+    "windows",
+    "file-manager"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE",
+    "test"
+  ],
+  "engines": {
+    "node": ">=20",
+    "dsh": "^0.3.0-rc.2"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "node --check index.js && node --check client.js && node --check lib/opus.js && node --check lib/desktop-bridge.js && node --check lib/web-bridge.js"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    }
+  }
+}
