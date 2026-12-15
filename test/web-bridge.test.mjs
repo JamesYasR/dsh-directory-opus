@@ -90,6 +90,18 @@ test('the open-in-app Explorer route launches Opus for a directory and keeps the
   assert.equal(nextCalls, 0)
 })
 
+test('a chunked browser request without Content-Length is still intercepted', async () => {
+  const f = fixture()
+  const req = makeRequest({ app: 'explorer', path: 'C:\\project' })
+  delete req.headers['content-length']
+  const res = new FakeResponse()
+  await f.middleware(req, res, async () => {})
+  assert.deepEqual(f.opened, ['C:\\project'])
+  assert.equal(res.statusCode, 200)
+  assert.equal(res.body, '{"ok":true}')
+  assert.deepEqual(f.original, [])
+})
+
 test('other apps and non-directory Explorer requests replay their body to the original handler', async () => {
   const f = fixture()
   const appRes = new FakeResponse()
