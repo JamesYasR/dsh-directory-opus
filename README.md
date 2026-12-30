@@ -76,7 +76,7 @@ dopusrt.exe /cmd:active Go "<已验证的路径>" NEWTAB=findexisting
 - 运行平台：Windows
 - DSH：`>=0.3.0-rc.2 <0.4.0-0 || >=0.4.0-rc.1 <0.5.0-0`（`package.json` 的 `engines.dsh`）。保留 0.3.x 支持并覆盖整个 `0.4.x` 系列；`0.5.0` 及以后暂未声明兼容，需先复核插件使用的内部接口。
 - Node.js：20 及以上（DSH Desktop 内置运行时满足要求）
-- 在实测环境：DSH 0.4.0-rc.1、Directory Opus 13.25、Windows（此前在 0.3.0-rc.2 上验证）
+- 在实测环境：DSH 0.4.0-rc.1、Directory Opus 13.26、Windows（此前在 0.3.0-rc.2 上验证）
 
 非 Windows 平台不会改变 DSH 的打开行为；开关仍可能显示，但不会生效。
 
