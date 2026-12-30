@@ -1,6 +1,6 @@
 # Directory Opus 文件链接
 
-一个面向 **Windows 上的 DeepSeek Harness（DSH）0.3.0-rc.2** 的插件：让 DSH 的「在文件夹中显示」和打开目录操作调用 **Directory Opus**，而不是写死的 `explorer.exe`。插件自带设置页和实时开关，不修改系统默认文件管理器，也不修改 Directory Opus 的配置。
+一个面向 **Windows 上的 DeepSeek Harness（DSH）0.3.0-rc.2 至 0.4.x** 的插件：让 DSH 的「在文件夹中显示」和打开目录操作调用 **Directory Opus**，而不是写死的 `explorer.exe`。插件自带设置页和实时开关，不修改系统默认文件管理器，也不修改 Directory Opus 的配置。
 
 > English summary: This Windows-only DSH bundle routes file-manager gestures (“Show in folder” and folder/workspace opening) through Directory Opus. A switch in **Settings → Directory Opus** turns the behavior on or off immediately. Explicit “Open with” application launches and default-application opens of files are left unchanged.
 
@@ -56,7 +56,7 @@ dsh plugin --profile desktop add github:JamesYasR/dsh-directory-opus
 
 ## 实现说明
 
-DSH 0.3.0-rc.2 里有两处独立的文件管理器调用路径：
+DSH 0.3.0-rc.2 与 0.4.0-rc.1 中仍有两处独立的文件管理器调用路径：
 
 1. `desktopFiles` 服务：插件在本进程内包装该服务的 `open` 操作，先调用原服务校验 Host 路径并判断目标类型，再把符合条件的已校验路径交给 `dopusrt.exe`。关闭开关时直接调用原服务。
 2. Open in app 的 `explorer` 条目（`POST /open-in-app/open`）：通过 WebServer 的 `webserver/request` 中间件，在完成原 `authorize` 校验、确认调用者是 owner 后，解析原本发给该路由的 JSON；只接管 `app: "explorer"` 且目标是目录的请求。其他请求按原请求体回放给原路由。
@@ -74,9 +74,9 @@ dopusrt.exe /cmd:active Go "<已验证的路径>" NEWTAB=findexisting
 ## 兼容性
 
 - 运行平台：Windows
-- DSH：`^0.3.0-rc.2`（`package.json` 的 `engines.dsh`）
+- DSH：`>=0.3.0-rc.2 <0.4.0-0 || >=0.4.0-rc.1 <0.5.0-0`（`package.json` 的 `engines.dsh`）。保留 0.3.x 支持并覆盖整个 `0.4.x` 系列；`0.5.0` 及以后暂未声明兼容，需先复核插件使用的内部接口。
 - Node.js：20 及以上（DSH Desktop 内置运行时满足要求）
-- 在实测环境：DSH 0.3.0-rc.2、Directory Opus 13.25、Windows
+- 在实测环境：DSH 0.4.0-rc.1、Directory Opus 13.25、Windows（此前在 0.3.0-rc.2 上验证）
 
 非 Windows 平台不会改变 DSH 的打开行为；开关仍可能显示，但不会生效。
 

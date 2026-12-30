@@ -1,6 +1,6 @@
 {
   "name": "dsh-directory-opus",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Route DeepSeek Harness file links and folder openings through Directory Opus on Windows, with a settings switch and automatic fallback to the default behavior when turned off.",
   "type": "module",
   "license": "MIT",
@@ -41,7 +41,7 @@
   ],
   "engines": {
     "node": ">=20",
-    "dsh": "^0.3.0-rc.2"
+    "dsh": ">=0.3.0-rc.2 <0.4.0-0 || >=0.4.0-rc.1 <0.5.0-0"
   },
   "scripts": {
     "test": "node --test test/*.test.mjs",

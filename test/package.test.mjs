@@ -16,7 +16,7 @@ test('manifest declares the bundle, web client, exports, files, and supported DS
   assert.equal(manifest.exports['./client'], './client.js')
   assert.equal(manifest.exports['./icon'], './icon.svg')
   assert.equal(manifest.exports['./locale/*.json'], './locale/*.json')
-  assert.equal(manifest.engines.dsh, '^0.3.0-rc.2')
+  assert.equal(manifest.engines.dsh, '>=0.3.0-rc.2 <0.4.0-0 || >=0.4.0-rc.1 <0.5.0-0')
   assert.ok(manifest.files.includes('lib'))
   assert.ok(manifest.files.includes('client.js'))
   assert.ok(!manifest.dependencies)
